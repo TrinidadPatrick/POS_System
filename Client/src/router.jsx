@@ -9,6 +9,7 @@ import Products from './Views/ProductsView/Products'
 import Reports from './Views/ReportsView/Reports'
 import Account from './Views/AccountView/Account'
 import Expense from './Views/ExpenseView/Expense'
+import ResetPassword from './Views/ResetPassword/ResetPassword'
 
 const router = createBrowserRouter([
     {
@@ -52,6 +53,10 @@ const router = createBrowserRouter([
             {
                 path: '/register',
                 element: <Register />
+            },
+            {
+                path: '/reset-password',
+                element: <ResetPassword />
             }
         ]
     },

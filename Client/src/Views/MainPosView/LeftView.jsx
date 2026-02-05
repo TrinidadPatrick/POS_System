@@ -22,9 +22,11 @@ const LeftView = ({ toggleRightView }) => {
     })
 
     useEffect(() => {
-        const newCategories = [...categoryList]
+       if(categoryList){
+         const newCategories = [...categoryList]
         newCategories.unshift({ id: null, category_name: 'All' })
         setCategories(newCategories)
+       }
     }, [categoryList])
 
 

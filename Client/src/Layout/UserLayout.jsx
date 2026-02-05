@@ -17,7 +17,7 @@ const UserLayout = () => {
   const getUser = async () => {
     try {
       const result = await http.get('user')
-      if(result.status === 201)
+      if(result.status === 200)
       {
         setUser(result.data.user)
         insertProduct(result.data.products)
