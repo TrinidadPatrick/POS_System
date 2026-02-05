@@ -35,28 +35,35 @@ const LeftView = ({ toggleRightView }) => {
             {/* Top Part */}
             <div className='w-full flex flex-row items-center justify-between'>
                 {/* Search Input */}
-                <div className=' w-52 semiSm:w-64 lg:w-96 relative h-full '>
-                    <input value={searchValue} onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder='Search product' className='ps-2 py-2 text-xs border-2 border-gray-100 outline-none w-full h-full rounded pe-10 lg:text-sm lg:ps-5' />
-                    <button className='absolute right-2 lg:right-3 top-1.5 lg:top-2'>
-                        <CiSearch size={width <= 1023 ? 20 : 23} color='gray' />
+                <div className=' w-52 semiSm:w-64 lg:w-96 relative h-full group'>
+                    <input 
+                        value={searchValue} 
+                        onChange={(e) => setSearchValue(e.target.value)} 
+                        type="text" 
+                        placeholder='Search products...' 
+                        className='ps-4 py-3 text-xs border-2 border-gray-100 outline-none w-full h-full rounded-2xl pe-12 lg:text-sm lg:ps-6 shadow-sm focus:border-theme-medium focus:shadow-md transition-all duration-300' 
+                    />
+                    <button className='absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-400 group-focus-within:text-theme-medium transition-colors'>
+                        <CiSearch size={width <= 1023 ? 20 : 24} />
                     </button>
                 </div>
 
-                <div className='hidden lg:flex items-start h-full gap-3 '>
-                    <div className=''>
-                        <h6 className='font-extrabold text-sm lg:text-base m-0 '>{user?.name}</h6>
-                        <p className='text-[0.7rem] lg:text-xs'>{date}</p>
+                <div className='hidden lg:flex items-center h-full gap-4 px-4 py-2 bg-white rounded-2xl shadow-sm border border-gray-50'>
+                    <div className='text-right'>
+                        <h6 className='font-black text-gray-900 text-sm lg:text-base leading-none '>{user?.name}</h6>
+                        <p className='text-[0.6rem] lg:text-[0.7rem] text-gray-400 font-bold uppercase tracking-wider mt-1'>{date}</p>
                     </div>
-                    <div className='h-full'>
+                    <div className='relative'>
                         {
                             user?.profile_picture ?
-                                <img src={user?.profile_picture} alt='profile' className='w-10 rounded-full aspect-square object-cover' />
+                                <img src={user?.profile_picture} alt='profile' className='w-11 h-11 rounded-xl aspect-square object-cover shadow-md border-2 border-white' />
 
                                 :
-                                <div className='h-full aspect-square flex items-center justify-center ps-0.5 pt-0.5 rounded-full bg-blue-500'>
-                                    <p className='text-white text-2xl'>{user?.name?.charAt(0)}</p>
+                                <div className='w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg border-2 border-white'>
+                                    <p className='text-white text-xl font-black'>{user?.name?.charAt(0)}</p>
                                 </div>
                         }
+                        <div className='absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full'></div>
                     </div>
                 </div>
 
