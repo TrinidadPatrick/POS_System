@@ -26,6 +26,14 @@ class ProductController extends Controller
         );
     }
 
+    public function updateProductStock(Request $request)
+    {
+        $product = Product::findOrFail($request->product['id']);
+        $product->update($request->product);
+
+        return response()->json(['message' => 'Stock Updated'], 201);
+    }
+
     /**
      * Store a newly created resource in storage.
      */

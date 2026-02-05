@@ -19,6 +19,10 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+Route::get('/test', function () {
+    return response()->json(['test' => 'test'], 201);
+});
+
 Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', function () {
@@ -40,6 +44,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
     // Products API
     Route::resource('/product', ProductController::class);
+    Route::patch('/updateProductStock', [ProductController::class, 'updateProductStock']);
 
     // Order Api
     Route::resource('/order', OrderController::class);

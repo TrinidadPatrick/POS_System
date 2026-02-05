@@ -23,7 +23,7 @@ const TransactionHistoryTable = () => {
             </thead>
             <tbody>
                 {
-                    orderItems?.map((order, index)=>{
+                    orderItems?.sort((a,b) => new Date(b.created_at) - new Date(a.created_at)).map((order, index)=>{
                         const date = new Date(order.created_at).toLocaleTimeString('EN-US', {
                             hour12 : true,
                            hour : '2-digit',

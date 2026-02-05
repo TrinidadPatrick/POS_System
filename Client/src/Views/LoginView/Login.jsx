@@ -6,11 +6,14 @@ import http from '../../http'
 import axios from 'axios'
 import { useAuthContext } from '../../Auth/AuthProvider'
 import LoadingProcess from '../../MainUtilities/Loader/LoadingProcess'
+import { FaEyeSlash } from "react-icons/fa";
+import { FaRegEye } from "react-icons/fa";
 
 const Login = () => {
     const {setToken} = useAuthContext()
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
     const [fields, setFields] = useState({
         email : '',
         password : '',
@@ -61,14 +64,20 @@ const Login = () => {
                         <input required value={fields.email} onChange={(e)=>{handleChange('email', e.target.value, e)}} type="text" className='p-2 w-full border-2 border-gray-100 rounded-md' />
                     </div>
                     {/* Password */}
-                    <div className='w-full  flex flex-col items-start'>
-                        <label className='text-gray-400 my-1'>Password</label>
-                        <input required value={fields.password} onChange={(e)=>{handleChange('password', e.target.value, e)}} type="password" className='p-2 w-full border-2 border-gray-100 rounded-md' />
-                     {/* Already registered? */}
-                        <div className='w-full flex justify-end'>
+                    <div className='w-full relative flex flex-col items-start'>
+                    <label className='text-gray-400 my-1'>Password</label>
+                    <input required value={fields.password} onChange={(e)=>{handleChange('password', e.target.value)}} type={showPassword ? 'text' : 'password'} className='p-2 w-full border-2 border-gray-100 rounded-md' />
+                    {
+                        showPassword ?
+                        <button onClick={(e)=>{e.preventDefault();setShowPassword(false)}} className='absolute top-10 right-3'><FaRegEye size={17} /></button>
+                        :
+                        <button onClick={(e)=>{e.preventDefault();setShowPassword(true)}} className='absolute top-10 right-3'><FaEyeSlash size={17} /></button>
+                    }
+                    {/* Already registered? */}
+                    <div className='w-full flex justify-end'>
                         <Link to='/register' ><p className='text-sm text-theme-semiLight py-0.5'>Not registered?</p></Link>
                         </div>
-                    </div>
+                </div>
                     {/* Login Button */}
                     <div className='w-full py-1'>
                         <button type='submit' className='w-full flex justify-center items-center h-10 hover:bg-theme-light bg-theme-medium text-white rounded-md'>

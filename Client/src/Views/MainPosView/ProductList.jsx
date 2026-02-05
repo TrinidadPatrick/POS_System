@@ -105,10 +105,9 @@ const ProductList = (props) => {
         insertOrder({...orders, orderList : newOrders})
     }
 
-    // console.log(orders.orderList)
 
   return (
-    <div className=' w-full gap-3 semiSm:grid-cols-4 grid lg:grid-cols-3 xl:grid-cols-4'>
+    <div className=' w-full gap-3 semiSm:grid-cols-2 grid lg:grid-cols-3 xl:grid-cols-4'>
     {
         products?.map((product, index)=>{
 
@@ -120,7 +119,7 @@ const ProductList = (props) => {
             }
             const isSelected = orders.orderList.some((order)=> order.order_product_id === product.id && order.order_product_variant === product.selectedVariant)
             const amount = orders.orderList.find((order)=> order.order_product_id === product.id && order.order_product_variant === product.selectedVariant)?.order_qty
-
+            const stock = product.variations.length !== 0 ?  product.variations.find((varnt) => varnt.variation_name === product.selectedVariant).variation_stock : product.product_stock
             return (
                 <div key={product.id} className='w-full border border-gray-100 h-[240px] semiSm:h-[200px] lg:h-[237px] bg-white flex flex-col p-2 rounded shadow-sm'>
                     {/* Top Part */}
@@ -134,6 +133,12 @@ const ProductList = (props) => {
                             <div>
                             <h1 className='text-black font-extrabold text-sm semiSm:text-xs lg:text-sm line-clamp-2 overflow-hidden text-ellipsis '>{product.product_name}</h1>
                             <h1 className='text-gray-700 whitespace-nowrap font-medium text-xs lg:text-xs line-clamp-2 overflow-hidden text-ellipsis '>({product.category.category_name})</h1>
+                                {
+                                    stock <= 10 &&
+                                    <div className='w-full flex-none'>
+                                    <p className='text-red-500 font-medium text-sm'>Low on Stock</p>
+                                    </div>
+                                }
                             </div>
                             {/* Price */}
                             <div>
@@ -159,6 +164,8 @@ const ProductList = (props) => {
                         }
                         </div>
                         </div>
+                    
+                        
                         {/* Add to bill button */}
                         <div className='w-full flex'>
                             {
@@ -175,6 +182,7 @@ const ProductList = (props) => {
                                 <button onClick={()=>addToBilling(product)} className='text-xs lg:text-sm text-center w-full bg-theme-medium py-2 rounded text-white'>Add to Billing</button>
                             }
                         </div>
+                        
                     </div>
                 </div>
             )

@@ -8,10 +8,12 @@ import 'react-responsive-modal/styles.css';
 import Modal from 'react-modal';
 import WindowSizeProvider from '../../Hooks/WindowSizeProvider';
 import orderListStore from '../../Store/OrderListStore';
+import productStore from '../../Store/ProductStore';
 
 
 const RightView = () => {
     const {width} = WindowSizeProvider()
+    const {productList, insertProduct} = productStore()
     const {orders, insertOrder} = orderStore()
     const {orderItems, insertOrders} = orderListStore()
     const [amount, setAmount] = useState(0)
@@ -38,6 +40,36 @@ const RightView = () => {
           },
     };
 
+    const updateProductStock = async () => {
+        const orderList = orders.orderList
+        const productsToUpdate = []
+        const newProducts = [...productList]
+
+        orderList.forEach((order) => {
+            const order_qty = order.order_qty;
+            const order_product_id = order.order_product_id;
+            const isVariant = order.order_product_variant ? true : false
+            const productToUpdateIndex = newProducts.findIndex((product) => product.id === order_product_id);
+            if(!isVariant)
+            {
+                if (productToUpdateIndex !== -1) {
+                    newProducts[productToUpdateIndex].product_stock -= order_qty;
+                    productsToUpdate.push(newProducts[productToUpdateIndex]);
+                    
+                    http.patch('updateProductStock', {product : newProducts[productToUpdateIndex]}).then((res)).catch((err)=>console.log(err))
+                }
+            }
+            else
+            {
+
+            }
+            
+        });
+        insertProduct(newProducts)
+        
+    }
+
+
     const submitOrder = async () => {
         if(orders.orderList.length !== 0)
         {
@@ -49,7 +81,8 @@ const RightView = () => {
                 amount_paid : Number(amount),
                 order_status : "PENDING",
                 created_at: new Date()
-            }
+            }     
+            updateProductStock()
             insertOrder({customer_name : '', orderList : []})
             setAmount(0)
 
