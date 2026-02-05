@@ -26,15 +26,11 @@ Route::get('/test', function () {
 Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', function () {
+        $start = microtime(true);
         $user = Auth::user();
-        $categories = Auth::user()->categories;
-        $products = Product::where('user_id', $user->id)
-            ->with(['variations', 'category'])
-            ->get();
-        $orders = Order::where('user_id', $user->id)->where('order_status', 'PENDING')
-            ->with(['orderItems'])
-            ->get();
-        return response()->json(['user' => $user, 'categories' => $categories, 'products' => $products, 'orders' => $orders], 201);
+        $end = microtime(true);
+        Log::info("Time taken for /user route: " . ($end - $start) . " seconds");
+        return response()->json(['user' => $user], 200);
     });
 
     Route::patch('/updateUser/{id}', [AuthController::class, 'updateUser']);
